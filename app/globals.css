@@ -1,0 +1,136 @@
+@import "katex/dist/katex.min.css";
+@import "highlight.js/styles/github-dark-dimmed.css";
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 210 40% 98%;
+    --foreground: 222 47% 11%;
+    --card: 0 0% 100%;
+    --card-foreground: 222 47% 11%;
+    --popover: 0 0% 100%;
+    --popover-foreground: 222 47% 11%;
+    --primary: 221 83% 53%;
+    --primary-foreground: 210 40% 98%;
+    --secondary: 214 32% 91%;
+    --secondary-foreground: 222 47% 11%;
+    --muted: 210 40% 96%;
+    --muted-foreground: 215 16% 47%;
+    --accent: 210 40% 94%;
+    --accent-foreground: 222 47% 11%;
+    --destructive: 0 72% 51%;
+    --destructive-foreground: 210 40% 98%;
+    --border: 214 32% 89%;
+    --input: 214 32% 89%;
+    --ring: 221 83% 53%;
+    --radius: 1rem;
+  }
+
+  .dark {
+    --background: 222 47% 8%;
+    --foreground: 210 40% 98%;
+    --card: 222 40% 11%;
+    --card-foreground: 210 40% 98%;
+    --popover: 222 40% 11%;
+    --popover-foreground: 210 40% 98%;
+    --primary: 217 91% 66%;
+    --primary-foreground: 222 47% 10%;
+    --secondary: 217 33% 18%;
+    --secondary-foreground: 210 40% 98%;
+    --muted: 217 33% 15%;
+    --muted-foreground: 215 20% 70%;
+    --accent: 217 33% 19%;
+    --accent-foreground: 210 40% 98%;
+    --destructive: 0 63% 45%;
+    --destructive-foreground: 210 40% 98%;
+    --border: 217 33% 20%;
+    --input: 217 33% 20%;
+    --ring: 217 91% 66%;
+  }
+
+  * {
+    @apply border-border;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply bg-background text-foreground antialiased;
+    font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    min-height: 100vh;
+    background-image:
+      radial-gradient(circle at 20% -20%, hsl(var(--primary) / 0.09), transparent 30%),
+      radial-gradient(circle at 110% 20%, hsl(var(--primary) / 0.05), transparent 25%);
+  }
+
+  :focus-visible {
+    @apply outline-none ring-2 ring-ring ring-offset-2 ring-offset-background;
+  }
+
+  ::selection {
+    background: hsl(var(--primary) / 0.22);
+  }
+}
+
+@layer components {
+  .glass-panel {
+    @apply border border-border/70 bg-card/90 shadow-soft backdrop-blur-xl;
+  }
+
+  .message-prose {
+    @apply max-w-none text-[0.96rem] leading-7 text-foreground;
+  }
+
+  .message-prose h1,
+  .message-prose h2,
+  .message-prose h3 {
+    @apply mt-6 scroll-m-20 font-semibold tracking-tight first:mt-0;
+  }
+
+  .message-prose h1 { @apply text-2xl; }
+  .message-prose h2 { @apply text-xl; }
+  .message-prose h3 { @apply text-lg; }
+  .message-prose p { @apply my-3; }
+  .message-prose ul { @apply my-3 list-disc space-y-1 pl-6; }
+  .message-prose ol { @apply my-3 list-decimal space-y-1 pl-6; }
+  .message-prose li > p { @apply my-0; }
+  .message-prose a { @apply font-medium text-primary underline underline-offset-4; }
+  .message-prose strong { @apply font-semibold; }
+  .message-prose blockquote {
+    @apply my-4 rounded-r-xl border-l-4 border-primary bg-primary/10 px-4 py-2 text-foreground;
+  }
+  .message-prose table { @apply my-5 w-full border-collapse overflow-hidden rounded-xl text-sm; }
+  .message-prose th { @apply border bg-muted px-3 py-2 text-left font-semibold; }
+  .message-prose td { @apply border px-3 py-2 align-top; }
+  .message-prose code:not(pre code) {
+    @apply rounded-md bg-muted px-1.5 py-0.5 font-mono text-[0.88em];
+  }
+  .message-prose pre {
+    @apply my-4 overflow-x-auto rounded-xl border bg-slate-950 p-4 text-sm text-slate-100;
+  }
+  .message-prose .katex-display {
+    @apply my-5 overflow-x-auto overflow-y-hidden py-2;
+  }
+  .message-prose details {
+    @apply my-4 rounded-xl border bg-muted/40 px-4 py-3;
+  }
+  .message-prose summary {
+    @apply cursor-pointer font-medium;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    scroll-behavior: auto !important;
+    transition-duration: 0.01ms !important;
+  }
+}
