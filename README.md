@@ -165,3 +165,7 @@ StudyHorse displays a visible notice that:
 ## License
 
 Use and adapt this project according to your organization's needs and the terms that apply to the Google Gemini API and included open-source dependencies.
+
+## 📌 Deployment Link of this Project
+
+https://studyhorse-ai.vercel.app/
